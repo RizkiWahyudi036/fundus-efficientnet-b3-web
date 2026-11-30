@@ -338,7 +338,7 @@ def _render_dashboard_page() -> None:
 
     with filter_col2:
         focus_scenario = st.selectbox(
-            "Skenario Detail untuk Confusion Matrix & Kurva Loss",
+            "Pilih Skenario Layer Freezing (Ringkasan & Detail)",
             options=SCENARIO_ORDER,
             index=2,
             format_func=lambda k: SCENARIOS[k].label,
@@ -347,34 +347,50 @@ def _render_dashboard_page() -> None:
 
     best_f1_sc = max(SCENARIO_ORDER, key=lambda sc: bundle["summary_by_scenario"][sc]["macro_f1"])
     best_s = bundle["summary_by_scenario"][best_f1_sc]
-    best_onnx = bundle["onnx_by_scenario"][best_f1_sc]
-    speedup = best_onnx["cpu_pytorch_ms_mean"] / best_onnx["cpu_onnx_ms_mean"]
+    sel_s = bundle["summary_by_scenario"][focus_scenario]
+    sel_onnx = bundle["onnx_by_scenario"][focus_scenario]
+    speedup = sel_onnx["cpu_pytorch_ms_mean"] / sel_onnx["cpu_onnx_ms_mean"]
     audit = bundle["grouping_audit"]
 
     retained_str = f"{audit['retained_images']:,}".replace(",", ".")
     groups_str = f"{audit['groups']:,}".replace(",", ".")
+    ds_short = DATASETS[dataset_key].short_label
+
+    if focus_scenario == best_f1_sc:
+        kicker_text = f"Ringkasan Skenario Terpilih pada {ds_short} (Macro F1 Tertinggi)"
+        rank_note = (
+            f"Skenario ini mencatat estimasi titik Macro F1 tertinggi pada {ds_short} "
+            f"({sel_s['macro_f1']:.4f})."
+        )
+    else:
+        kicker_text = f"Ringkasan Skenario Terpilih pada {ds_short}"
+        rank_note = (
+            f"Pembanding: estimasi titik Macro F1 tertinggi pada {ds_short} diraih "
+            f"{SCENARIOS[best_f1_sc].short_label} ({best_s['macro_f1']:.4f})."
+        )
 
     st.markdown(
         f"""
         <section class="focal-panel">
-          <p class="section-kicker">Ringkasan Kinerja Tertinggi pada {html.escape(DATASETS[dataset_key].short_label)}</p>
-          <p class="focal-diagnosis">{html.escape(SCENARIOS[best_f1_sc].label)}</p>
+          <p class="section-kicker">{html.escape(kicker_text)}</p>
+          <p class="focal-diagnosis">{html.escape(SCENARIOS[focus_scenario].label)}</p>
           <p class="focal-sub">
             {html.escape(DATASETS[dataset_key].description)} Total {retained_str} citra bersih
             dalam {groups_str} grup pasien unik tanpa kebocoran data antarpartisi.
+            <strong>{html.escape(rank_note)}</strong>
           </p>
           <div class="stat-strip">
             <div>
               <p class="stat-item-label">Macro F1 Uji (CI 95%)</p>
-              <p class="stat-item-value">{best_s["macro_f1"]:.4f} [{best_s["macro_f1_ci95_low"]:.3f}, {best_s["macro_f1_ci95_high"]:.3f}]</p>
+              <p class="stat-item-value">{sel_s["macro_f1"]:.4f} [{sel_s["macro_f1_ci95_low"]:.3f}, {sel_s["macro_f1_ci95_high"]:.3f}]</p>
             </div>
             <div>
               <p class="stat-item-label">Macro PR-AUC / ROC-AUC</p>
-              <p class="stat-item-value">{best_s["macro_ap"]:.4f} / {best_s["macro_roc_auc"]:.4f}</p>
+              <p class="stat-item-value">{sel_s["macro_ap"]:.4f} / {sel_s["macro_roc_auc"]:.4f}</p>
             </div>
             <div>
               <p class="stat-item-label">Percepatan ONNX vs PyTorch CPU</p>
-              <p class="stat-item-value">{speedup:.2f}x ({best_onnx["cpu_onnx_ms_mean"]:.1f} ms)</p>
+              <p class="stat-item-value">{speedup:.2f}x ({sel_onnx["cpu_onnx_ms_mean"]:.1f} ms)</p>
             </div>
           </div>
         </section>
