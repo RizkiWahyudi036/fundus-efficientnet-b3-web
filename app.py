@@ -69,8 +69,8 @@ def _render_header() -> None:
         f"""
         <header class="masthead" role="banner">
           {logo_html}
-          <div>
-            <h1 class="masthead-title">Klasifikasi Gangguan Mata Berbasis Citra Fundus (EfficientNet-B3)</h1>
+          <div class="masthead-body">
+            <div class="masthead-title" role="heading" aria-level="1">Klasifikasi Gangguan Mata Berbasis Citra Fundus (EfficientNet-B3)</div>
             <p class="masthead-sub">
               Evaluasi Strategi Layer Freezing pada ODIR-5K dan Retinal Fundus 50K dengan Inferensi ONNX Runtime (CPU)
             </p>
@@ -182,7 +182,7 @@ def _render_prediction_page() -> None:
                 """
                 <div class="empty-box">
                   <p class="section-kicker">Siap Menerima Citra Fundus</p>
-                  <h3>Unggah foto fundus retina di panel kiri untuk memulai prediksi</h3>
+                  <div class="empty-title" role="heading" aria-level="2">Unggah foto fundus retina pada panel konfigurasi untuk memulai prediksi</div>
                   <p>
                     Sistem akan menjalankan alur prapemrosesan identik dengan protokol pengujian skripsi,
                     lalu menghitung probabilitas tujuh kelas kondisi mata melalui model ONNX pada CPU.

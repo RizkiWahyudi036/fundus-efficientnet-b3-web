@@ -87,9 +87,12 @@ html, body, .stApp {{
     display: none;
 }}
 
-.block-container {{
+.block-container,
+[data-testid="stMainBlockContainer"],
+.stMainBlockContainer {{
     max-width: 1180px;
-    padding: 1.25rem 1.5rem 2.75rem 1.5rem !important;
+    padding: 1.35rem 1.75rem 3rem 1.75rem !important;
+    box-sizing: border-box !important;
 }}
 
 h1, h2, h3 {{
@@ -135,12 +138,18 @@ select:focus-visible,
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: 0.9rem 1.15rem;
+    padding: 1rem 1.25rem;
     background: var(--surface);
     border: 1px solid var(--border-soft);
     border-top: 3px solid var(--accent);
     border-radius: 6px;
-    margin-bottom: 0.9rem;
+    margin-bottom: 1rem;
+    box-sizing: border-box;
+}}
+
+.masthead-body {{
+    min-width: 0;
+    flex: 1 1 auto;
 }}
 
 .masthead-logo {{
@@ -152,19 +161,26 @@ select:focus-visible,
 }}
 
 .masthead-title {{
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: clamp(1.2rem, 2.2vw, 1.65rem);
-    font-weight: 700;
-    line-height: 1.22;
-    color: var(--text);
-    margin: 0;
+    font-family: 'Source Serif 4', Georgia, serif !important;
+    font-size: clamp(1.22rem, 2.05vw, 1.62rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.24 !important;
+    letter-spacing: -0.01em;
+    color: var(--text) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}}
+
+.masthead [data-testid="stHeaderActionElements"],
+.masthead a.header-anchor {{
+    display: none !important;
 }}
 
 .masthead-sub {{
     font-size: 0.88rem;
     color: var(--muted);
-    margin: 0.25rem 0 0 0;
-    line-height: 1.4;
+    margin: 0.28rem 0 0 0;
+    line-height: 1.42;
 }}
 
 /* Streamlit interactive button standardization (minimum 44px touch target) */
@@ -362,9 +378,14 @@ ul[role="listbox"] li:hover {{
     margin-bottom: 1rem;
 }}
 
-.empty-box h3 {{
+.empty-box h3,
+.empty-title {{
+    font-family: 'Source Serif 4', Georgia, serif !important;
+    font-weight: 700;
+    line-height: 1.28;
+    color: var(--text);
     margin: 0 0 0.45rem 0;
-    font-size: 1.25rem;
+    font-size: 1.22rem;
 }}
 
 .empty-box p {{
@@ -513,8 +534,10 @@ table.clinical-table th.num {{
 
 /* Tablet breakpoint */
 @media (max-width: 960px) {{
-    .block-container {{
-        padding: 1rem 1rem 2rem 1rem !important;
+    .block-container,
+    [data-testid="stMainBlockContainer"],
+    .stMainBlockContainer {{
+        padding: 1.25rem 1.5rem 3rem 1.5rem !important;
     }}
     .step-row {{
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -523,20 +546,86 @@ table.clinical-table th.num {{
 
 /* Mobile breakpoint */
 @media (max-width: 640px) {{
-    .block-container {{
-        padding: 0.75rem 0.75rem 1.75rem 0.75rem !important;
+    .block-container,
+    [data-testid="stMainBlockContainer"],
+    .stMainBlockContainer {{
+        padding-top: 1.25rem !important;
+        padding-bottom: 5.25rem !important;
+        padding-left: max(1.35rem, env(safe-area-inset-left)) !important;
+        padding-right: max(1.35rem, env(safe-area-inset-right)) !important;
+    }}
+    [data-testid="stColumn"]:not(:has([data-testid="stElementContainer"], .element-container)) {{
+        display: none !important;
     }}
     .masthead {{
-        padding: 0.75rem 0.85rem;
-        gap: 0.75rem;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.05rem 1.1rem;
+        gap: 0.6rem;
+        margin-bottom: 0.9rem;
+    }}
+    .masthead-logo {{
+        width: 40px;
+        height: 40px;
+    }}
+    .masthead-title {{
+        font-size: 1.18rem !important;
+        line-height: 1.28 !important;
+    }}
+    .masthead-sub {{
+        font-size: 0.84rem;
+        line-height: 1.45;
+        margin-top: 0.3rem;
+    }}
+    [data-testid="stRadio"] div[role="radiogroup"] {{
+        width: 100% !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0.5rem !important;
+    }}
+    [data-testid="stRadio"] div[role="radiogroup"] label {{
+        width: 100% !important;
+        box-sizing: border-box !important;
+        margin-right: 0 !important;
+        padding: 0.55rem 0.85rem !important;
+    }}
+    .panel,
+    .focal-panel,
+    .empty-box {{
+        padding: 1rem 1.05rem;
+    }}
+    .empty-box h3,
+    .empty-title {{
+        font-size: 1.1rem;
+    }}
+    .disclaimer-box,
+    .error-box {{
+        padding: 0.9rem 1rem;
+        overflow-wrap: anywhere;
+    }}
+    [data-testid="stFileUploaderDropzone"] {{
+        padding: 1rem 0.9rem !important;
+    }}
+    [data-testid="stVegaLiteChart"] {{
+        padding: 0.45rem 0.45rem 0.3rem 0.45rem;
+        overflow-x: auto;
+    }}
+    table.clinical-table th,
+    table.clinical-table td {{
+        padding: 0.55rem 0.65rem;
+        font-size: 0.83rem;
     }}
     .stat-strip {{
         grid-template-columns: 1fr;
-        gap: 0.6rem;
+        gap: 0.65rem;
     }}
     .meta-list,
     .step-row {{
         grid-template-columns: 1fr;
+    }}
+    .site-footer {{
+        flex-direction: column;
+        gap: 0.35rem;
     }}
 }}
 
