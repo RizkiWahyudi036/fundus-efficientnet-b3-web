@@ -267,11 +267,48 @@ ul[role="listbox"] li:hover {{
     color: var(--muted) !important;
 }}
 
-[data-testid="stFileUploaderDropzone"] button {{
+[data-testid="stFileUploaderDropzone"] button[data-testid="stBaseButton-secondary"] {{
     min-height: 44px !important;
     background-color: var(--surface-subtle) !important;
     color: var(--text) !important;
     border: 1px solid var(--border) !important;
+    border-radius: 5px !important;
+}}
+
+[data-testid="stFileChipDeleteBtn"] button,
+[data-testid="stFileUploaderDropzone"] button[data-testid="stBaseButton-minimal"] {{
+    min-height: unset !important;
+    min-width: unset !important;
+    width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 4px !important;
+    background: transparent !important;
+    color: var(--muted) !important;
+    box-shadow: none !important;
+}}
+
+[data-testid="stFileChipDeleteBtn"] button:hover,
+[data-testid="stFileUploaderDropzone"] button[data-testid="stBaseButton-minimal"]:hover {{
+    background-color: var(--surface-subtle) !important;
+    color: var(--text) !important;
+}}
+
+[data-testid="stFileUploaderDropzone"] button[data-testid="stBaseButton-borderlessIcon"] {{
+    min-height: unset !important;
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    border: 1px solid var(--border-soft) !important;
+    border-radius: 6px !important;
+    background-color: var(--surface-subtle) !important;
+    color: var(--text) !important;
+}}
+
+[data-testid="stFileUploaderDropzone"] button[data-testid="stBaseButton-borderlessIcon"]:hover {{
+    border-color: var(--accent) !important;
+    color: var(--accent) !important;
 }}
 
 /* Structural panels */
